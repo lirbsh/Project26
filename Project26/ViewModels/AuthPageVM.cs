@@ -11,7 +11,7 @@ namespace Project26.ViewModels
 {
     internal partial class AuthPageVM : ObservableObject
     {
-        private AlarmSetting alarmSetting;
+        private AlarmSetting? alarmSetting;
         private readonly AppPermissions appPermissions = AppPermissions.Instance;
         private readonly Animatioms animatioms = new() { IsLooping = true };
         private readonly User user = User.Instance;
@@ -69,8 +69,8 @@ namespace Project26.ViewModels
                 OnPropertyChanged(nameof(Status));
                 if (user.IsAuthenticated)
                 {
-                    alarmSetting.CancelAlarm = true;
-                    WeakReferenceMessenger.Default.Send(new AppMessage<AlarmSetting>(alarmSetting));
+                    alarmSetting!.CancelAlarm = true;
+                    WeakReferenceMessenger.Default.Send(new AppMessage<AlarmSetting>(alarmSetting!));
                     Application.Current?.Windows[0].Page = new AppShell();
                 }
                 else

@@ -62,6 +62,11 @@ namespace Project26.ModelsLogic
                     ReceivedMessage = c.Message.Text;
                     ReceivedMessageBold = c.Message.IsBold;
                     ReceivedMessageColor = c.Message.Color;
+                    if (ReceivedMessageBold)
+                    {
+                        PushNotification ps = new(OpponentName!, DateTime.Now.ToShortTimeString(), ReceivedMessage!, ReceivedMessageColor, DateTimeOffset.Now, null);
+                        ps.ShowNotification();
+                    }
                 }
                 string? status = IsMyTurn? Strings.PleaseSend: Strings.PleaseWait;
                 base.InvokeChatChanged(new ChatChangedArgs(status));
