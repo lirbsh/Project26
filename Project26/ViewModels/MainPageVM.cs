@@ -45,7 +45,8 @@ namespace Project26.ViewModels
         [RelayCommand]
         private static void About()
         {
-            Toast.Make(General.Strings.About, ToastDuration.Short,14).Show();
+            //Toast.Make(General.Strings.About, ToastDuration.Short,14).Show();
+            Shell.Current.DisplayAlertAsync(General.Strings.MyChats, General.Strings.AboutMsg, General.Strings.Close);
         }
         private bool CanAddChat()
         {

@@ -34,7 +34,8 @@
         public const string QuitChat = "Quit Chat";
         public const string CustomColor = "Custom Color";
         public const string PreventBackMsg = "Please use the quit button to exit the app";
-        public const string About = "Made by Liron";
-   
+        public const string About = "About";
+        public const string AboutMsg = "Made by Liron";
+        public const string Close = "Close";
     }
 }
