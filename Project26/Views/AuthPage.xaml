@@ -1,43 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:Project26.ViewModels"
-             xmlns:gn="clr-namespace:Project26.General"
-             x:Class="Project26.Views.AuthPage"
-             x:DataType="vm:AuthPageVM">
+<ContentPage
+    x:Class="Project26.Views.AuthPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:gn="clr-namespace:Project26.General"
+    xmlns:vm="clr-namespace:Project26.ViewModels"
+    x:DataType="vm:AuthPageVM">
     <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10">
-        <Label Text="{x:Static gn:Strings.Auth}"
-               Opacity="{Binding AnimationOpacity}"
-               FontSize="24"
-               HorizontalOptions="Center"
-               VerticalOptions="Center" />
-        <Label Text="{Binding UserStateAction}"
-               FontAttributes="Bold"
-               TextColor="Blue"
-               Grid.Row="1"
-               FontSize="18"
-               HorizontalOptions="Center"
-               VerticalOptions="Center" />
-        <StackLayout Grid.Row="2"
-                     Padding="20"
-                     Spacing="10">
-            <Entry Placeholder="{x:Static gn:Strings.Name}"
-                   Text="{Binding Name}" Keyboard="Text" ReturnType="Next"/>
-            <Entry Placeholder="{x:Static gn:Strings.Email}"
-                   Text="{Binding Email}" Keyboard="Email" ReturnType="Next"/>
-            <Entry Placeholder="{x:Static gn:Strings.Password}"
-                   IsPassword="True"
-                   Text="{Binding Password}" Keyboard="Text" ReturnType="Done"/>
-            <Button Text="{x:Static gn:Strings.Login}"
-                    Command="{Binding SignInCommand}" />
-            <Button Text="{x:Static gn:Strings.Register}"
-                    Command="{Binding CreateUserCommand}" />
-            <Button Text="{x:Static gn:Strings.Quit}"
-                    Command="{Binding QuitCommand}" 
-                    BackgroundColor="Red"/>
-            <Label Text="{Binding Status}"
+        <Label
+            FontSize="24"
+            HorizontalOptions="Center"
+            Opacity="{Binding AnimationOpacity}"
+            Text="{x:Static gn:Strings.Auth}"
+            VerticalOptions="Center" />
+        <Label
+            Grid.Row="1"
+            FontAttributes="Bold"
+            FontSize="18"
+            HorizontalOptions="Center"
+            Text="{Binding UserStateAction}"
+            TextColor="Blue"
+            VerticalOptions="Center" />
+        <StackLayout
+            Grid.Row="2"
+            Padding="20"
+            Spacing="10">
+            <Entry
+                Keyboard="Text"
+                Placeholder="{x:Static gn:Strings.Name}"
+                ReturnType="Next"
+                Text="{Binding Name}" />
+            <Entry
+                Keyboard="Email"
+                Placeholder="{x:Static gn:Strings.Email}"
+                ReturnType="Next"
+                Text="{Binding Email}" />
+            <Entry
+                IsPassword="True"
+                Keyboard="Text"
+                Placeholder="{x:Static gn:Strings.Password}"
+                ReturnType="Done"
+                Text="{Binding Password}" />
+            <Label
+                FontSize="48"
+                HorizontalOptions="Center"
+                FontFamily="MaterialSymbols"
+                Text="{Binding IsConnected, Converter={StaticResource connectivityIconConvert}}"
+                VerticalOptions="Center" />
+            <Button Command="{Binding SignInCommand}" Text="{x:Static gn:Strings.Login}" />
+            <Button Command="{Binding CreateUserCommand}" Text="{x:Static gn:Strings.Register}" />
+            <Button
+                BackgroundColor="Red"
+                Command="{Binding QuitCommand}"
+                Text="{x:Static gn:Strings.Quit}" />
+            <Label
                 FontSize="24"
                 HorizontalOptions="Center"
+                Text="{Binding Status}"
                 VerticalOptions="Center" />
         </StackLayout>
     </Grid>

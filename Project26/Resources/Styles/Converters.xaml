@@ -4,4 +4,5 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:cnv="clr-namespace:Project26.Converters">
         <cnv:BoolToFontAttributes x:Key="fontAttributeConvert" />
+        <cnv:BoolToConnctivityIcon x:Key="connectivityIconConvert" />
 </ResourceDictionary>

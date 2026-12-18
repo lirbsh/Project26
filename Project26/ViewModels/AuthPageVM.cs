@@ -13,12 +13,14 @@ namespace Project26.ViewModels
     {
         private AlarmSetting? alarmSetting;
         private readonly AppPermissions appPermissions = AppPermissions.Instance;
+        private readonly ModelsLogic.Connectivity connectivity = ModelsLogic.Connectivity.Instance;
         private readonly Animatioms animatioms = new() { IsLooping = true };
         private readonly User user = User.Instance;
         public string Email { get =>user.Email; set=>user.Email = value; }
         public string Password { get => user.Password; set => user.Password = value; }
         public string Name { get => user.Name; set => user.Name = value; }
         public string Status { get => user.Status; set => user.Status = value; }
+        public bool IsConnected => connectivity.IsConnected;
         public double AnimationOpacity => animatioms.Opacity;
         public string UserStateAction => animatioms.Text;
         public AuthPageVM()
@@ -26,7 +28,16 @@ namespace Project26.ViewModels
             user.StatusChanged += OnStatusChanged;
             animatioms.OpacityChanged += OnOpacityChanged;
             animatioms.TextChanged += OnTextChanged;
+            connectivity.ConnectivityChanged += OnConnectivityChanged;
         }
+
+        private void OnConnectivityChanged(object? sender, EventArgs e)
+        {
+            OnPropertyChanged(nameof(IsConnected));
+            SignInCommand.NotifyCanExecuteChanged();
+            CreateUserCommand.NotifyCanExecuteChanged();
+        }
+
         private void OnTextChanged(object? sender, EventArgs e)
         {
             OnPropertyChanged(nameof(UserStateAction));
@@ -49,7 +60,7 @@ namespace Project26.ViewModels
         }   
         private bool CanCreateUser()
         {
-            return user.CanCreate;
+            return user.CanCreate && IsConnected;
         }
 
         [RelayCommand(CanExecute = nameof(CanSignIn))]
@@ -60,7 +71,7 @@ namespace Project26.ViewModels
         }
         private bool CanSignIn()
         {
-            return user.CanSignIn;
+            return user.CanSignIn && IsConnected;
         }
         private void OnStatusChanged(object? sender, EventArgs e)
         {

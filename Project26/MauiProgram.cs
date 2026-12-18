@@ -18,10 +18,12 @@ namespace Project26
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("MaterialSymbolsOutlined.ttf", "MaterialSymbols");
                 });
             builder.Services.AddSingleton<User>();
             builder.Services.AddSingleton<FbData>();
             builder.Services.AddSingleton<AppPermissions>();
+            builder.Services.AddSingleton<ModelsLogic.Connectivity>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
