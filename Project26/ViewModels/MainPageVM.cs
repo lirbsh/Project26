@@ -1,4 +1,6 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Maui.Alerts;
+using CommunityToolkit.Maui.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Project26.EventsArgs;
 using Project26.ModelsLogic;
@@ -39,6 +41,11 @@ namespace Project26.ViewModels
         private static void Quit()
         {
             Application.Current?.Quit();
+        }
+        [RelayCommand]
+        private static void About()
+        {
+            Toast.Make(General.Strings.About, ToastDuration.Short,14).Show();
         }
         private bool CanAddChat()
         {

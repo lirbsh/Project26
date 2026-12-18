@@ -42,9 +42,9 @@
                 ReturnType="Done"
                 Text="{Binding Password}" />
             <Label
+                FontFamily="MaterialSymbols"
                 FontSize="48"
                 HorizontalOptions="Center"
-                FontFamily="MaterialSymbols"
                 Text="{Binding IsConnected, Converter={StaticResource connectivityIconConvert}}"
                 VerticalOptions="Center" />
             <Button Command="{Binding SignInCommand}" Text="{x:Static gn:Strings.Login}" />
